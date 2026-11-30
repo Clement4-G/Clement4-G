@@ -18,7 +18,7 @@
 <!-- NOW:START -->
 | | |
 |---|---|
-| **Musée** | [mis à jour le 16 novembre 2026](https://clement4-g.github.io/) · 4 projets exposés |
+| **Musée** | [mis à jour le 30 novembre 2026](https://clement4-g.github.io/) · 4 projets exposés |
 | **Statut** | 🟢 Je cherche un stage. Écrivez-moi. |
 <!-- NOW:END -->
 
