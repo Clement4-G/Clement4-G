@@ -18,7 +18,7 @@
 <!-- NOW:START -->
 | | |
 |---|---|
-| **Musée** | [mis à jour le 21 décembre 2026](https://clement4-g.github.io/) · 4 projets exposés |
+| **Musée** | [mis à jour le 22 décembre 2026](https://clement4-g.github.io/) · 4 projets exposés |
 <!-- NOW:END -->
 
 <sub>Section relue chaque jour par une GitHub Action, depuis le site en ligne.</sub>
