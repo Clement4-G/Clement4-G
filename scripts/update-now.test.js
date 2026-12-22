@@ -51,10 +51,10 @@ describe('renderNow', () => {
     expect(md).toContain('4 projets exposés');
     expect(md).toContain('Je cherche un stage. Écrivez-moi.');
   });
-  test('sans recherche en cours, le statut reste neutre', () => {
+  test('sans statut, aucune ligne ne le remplace', () => {
     const md = renderNow({ cv: { projects: [{}] }, museumPushedAt: '2026-11-16T13:28:15Z' });
-    expect(md).toContain('Ouvert aux échanges');
-    expect(md).not.toContain('stage');
+    expect(md).not.toContain('Statut');
+    expect(md).not.toContain('Ouvert aux échanges');
   });
   test('refuse un cv.json sans liste de projets', () => {
     expect(() => renderNow({ cv: {}, museumPushedAt: '2026-11-16T13:28:15Z' })).toThrow();
@@ -69,7 +69,7 @@ describe('renderNow', () => {
   });
   test('statusLine donne une phrase courte pour le terminal', () => {
     expect(statusLine(cv)).toBe('Je cherche un stage');
-    expect(statusLine({ projects: [{}] })).toBe('Ouvert aux échanges');
+    expect(statusLine({ projects: [{}] })).toBe('');
   });
 });
 

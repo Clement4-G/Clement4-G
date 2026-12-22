@@ -39,21 +39,20 @@ function checkCv(cv) {
   return n;
 }
 
-// Phrase courte pour le terminal : la première phrase du statut, ou une formule neutre.
+// Phrase courte pour le terminal : la première phrase du statut ; vide s'il n'y en a pas.
 export function statusLine(cv) {
   const first = clean(cv?.seeking?.fr).split('.')[0].trim();
-  return first ? [...first].slice(0, 32).join('') : 'Ouvert aux échanges';
+  return [...first].slice(0, 32).join('');
 }
 
 export function renderNow({ cv, museumPushedAt }) {
   const n = checkCv(cv);
   const seeking = clean(cv.seeking?.fr);
-  const status = seeking ? `🟢 ${seeking}` : '⚪ Ouvert aux échanges';
   return [
     '| | |',
     '|---|---|',
     `| **Musée** | [mis à jour le ${frDate(museumPushedAt)}](${SITE}/) · ${n} projet${n > 1 ? 's' : ''} exposé${n > 1 ? 's' : ''} |`,
-    `| **Statut** | ${status} |`,
+    ...(seeking ? [`| **Statut** | 🟢 ${seeking} |`] : []),
   ].join('\n');
 }
 

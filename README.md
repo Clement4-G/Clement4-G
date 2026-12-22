@@ -19,7 +19,6 @@
 | | |
 |---|---|
 | **Musée** | [mis à jour le 21 décembre 2026](https://clement4-g.github.io/) · 4 projets exposés |
-| **Statut** | 🟢 Je cherche un stage. Écrivez-moi. |
 <!-- NOW:END -->
 
 <sub>Section relue chaque jour par une GitHub Action, depuis le site en ligne.</sub>
@@ -56,4 +55,4 @@ Je construis avec des assistants IA, et je le dis. Mon travail : cadrer le besoi
 ---
 
 <a id="in-english"></a>
-<sub>**In English:** Master’s student in International Business. I build websites and AI tools (agents, automation, offline AI), with a business-trained eye. I’m looking for an internship. My portfolio is a museum you can walk through: [clement4-g.github.io](https://clement4-g.github.io/?lang=en).</sub>
+<sub>**In English:** Master’s student in International Business. I build websites and AI tools (agents, automation, offline AI), with a business-trained eye. My portfolio is a museum you can walk through: [clement4-g.github.io](https://clement4-g.github.io/?lang=en).</sub>

@@ -52,7 +52,7 @@ const FACTS = [
   ['Méthode', 'Je cadre, les agents codent, je vérifie'],
 ];
 
-export function terminal(theme, status = 'Ouvert aux échanges') {
+export function terminal(theme, status = '') {
   const c = THEMES[theme];
   const W = 740;
   const X = 34; // marge gauche du texte
@@ -102,10 +102,11 @@ export function terminal(theme, status = 'Ouvert aux échanges') {
     reveal(line(factX, startY + LH * (i + 2), [[k.padEnd(11), c.key], [v, c.text]]));
   });
   const statusY = startY + LH * (FACTS.length + 2);
-  reveal(`<circle class="pulse" cx="${(factX + 11 * CW + 5).toFixed(1)}" cy="${statusY - 5}" r="5" fill="${c.ok}"/>`
+  if (status) reveal(`<circle class="pulse" cx="${(factX + 11 * CW + 5).toFixed(1)}" cy="${statusY - 5}" r="5" fill="${c.ok}"/>`
     + line(factX, statusY, [['Statut', c.key]]) + line(factX + 13 * CW, statusY, [[status, c.ok]]));
 
-  y = statusY + 42;
+  // sans statut, la suite remonte d'une ligne
+  y = statusY + (status ? 42 : 42 - LH);
   typed('./musee --visiter', y);
   y += LH;
   reveal(line(X, y, [['→ ', c.accent], ['clement4-g.github.io', c.accent], ['  · un musée à visiter en 3D', c.dim]]), 0.2);
@@ -117,7 +118,7 @@ export function terminal(theme, status = 'Ouvert aux échanges') {
   const H = y + 30;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">
   <title id="t">Clément GAST · Business × IA</title>
-  <desc id="d">Terminal animé : fiche de présentation (Master International Business, sites web, agents IA et automatisation, statut : ${esc(status)}) puis lien vers le musée-portfolio.</desc>
+  <desc id="d">Terminal animé : fiche de présentation (Master International Business, sites web, agents IA et automatisation${status ? `, statut : ${esc(status)}` : ''}) puis lien vers le musée-portfolio.</desc>
   <style>
     text { font-family: 'Cascadia Mono', 'SF Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-size: ${FS}px; }
     .rv { opacity: 0; animation: rv 0.35s ease-out forwards; }
