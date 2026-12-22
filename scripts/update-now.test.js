@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { frDate, clean, renderNow, replaceBlock, statusLine } from './update-now.js';
 
 const cv = {
-  seeking: { fr: 'Je cherche un stage. Écrivez-moi.' },
+  seeking: { fr: 'Statut d’essai. Exemple.' },
   projects: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }],
 };
 
@@ -31,7 +31,7 @@ describe('clean', () => {
     expect(out).not.toMatch(/[\u202E\u200B]/);
   });
   test('garde les accents et la ponctuation simple', () => {
-    expect(clean('Je cherche un stage. Écrivez-moi.')).toBe('Je cherche un stage. Écrivez-moi.');
+    expect(clean('Statut d’essai. Exemple.')).toBe('Statut d’essai. Exemple.');
   });
   test('ne coupe jamais un caractère en deux', () => {
     const out = clean('é'.repeat(119) + '\u{1F600}\u{1F600}');
@@ -49,7 +49,7 @@ describe('renderNow', () => {
     const md = renderNow({ cv, museumPushedAt: '2026-11-16T13:28:15Z' });
     expect(md).toContain('16 novembre 2026');
     expect(md).toContain('4 projets exposés');
-    expect(md).toContain('Je cherche un stage. Écrivez-moi.');
+    expect(md).toContain('Statut d’essai. Exemple.');
   });
   test('sans statut, aucune ligne ne le remplace', () => {
     const md = renderNow({ cv: { projects: [{}] }, museumPushedAt: '2026-11-16T13:28:15Z' });
@@ -68,7 +68,7 @@ describe('renderNow', () => {
     expect(() => renderNow({ cv: { projects: [1, 2] }, museumPushedAt: '2026-11-16T13:28:15Z' })).toThrow();
   });
   test('statusLine donne une phrase courte pour le terminal', () => {
-    expect(statusLine(cv)).toBe('Je cherche un stage');
+    expect(statusLine(cv)).toBe('Statut d’essai');
     expect(statusLine({ projects: [{}] })).toBe('');
   });
 });
